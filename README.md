@@ -1,0 +1,367 @@
+# Haikyuu Visual Explorer
+
+An interactive visual exploration system for the Haikyuu!! image collection.
+
+This project explores how a large collection of anime images can be organised and examined using image-processing techniques and visual feature representations. It generates image mosaics using different ordering strategies and scanning patterns, and provides interactive interfaces for exploring images and retrieving visually similar items.
+
+The project investigates how different feature representations influence the way images are compared and arranged.
+
+> **Central question:** How do different visual representations and arrangement strategies change the way we explore and understand a large collection of images?
+
+---
+
+## Project Highlights
+
+- Dataset preparation and image metadata generation with stable image IDs.
+- Processing of 19,919 images across 63 category folders.
+- Thumbnail generation and caching for efficient image display.
+- RGB colour histograms for handcrafted image features.
+- CLIP embeddings using a pretrained OpenCLIP model.
+- Cosine similarity for comparing image feature representations.
+- Multiple image ordering strategies:
+  - Original
+  - Random
+  - RGB histogram similarity
+  - CLIP similarity
+- Four image scanning patterns:
+  - Raster
+  - Zigzag
+  - Spiral
+  - Hilbert
+- Interactive image exploration and similar-image retrieval.
+- Three implementations:
+  - Native Python
+  - Gradio
+  - Streamlit
+
+---
+
+## Dataset
+
+The project uses the [Haikyuu!! dataset from BangumiBase](https://huggingface.co/datasets/BangumiBase/haikyuu).
+
+The downloaded collection contains **19,919 PNG images** organised into 63 folders. The folders use numeric category identifiers (`-1` and `0`–`61`).
+
+A metadata file is generated to associate each image with a stable image ID, its file path, and its category identifier.
+
+### Dataset preparation
+
+The preparation pipeline includes:
+
+1. Discovering image files within the dataset folders.
+2. Assigning stable IDs to images.
+3. Recording image paths and category IDs in `metadata.csv`.
+4. Checking image readability and dimensions.
+5. Generating square thumbnails for consistent mosaic display.
+6. Caching thumbnails to avoid repeatedly processing the original images.
+
+The original dataset is not included in this repository. Users should obtain it from the original source and follow its usage and redistribution conditions.
+
+---
+
+## Methodology
+
+### 1. Image representation
+
+Two feature representations are used to examine visual similarity.
+
+#### RGB colour histograms
+
+Each image is represented using a histogram of its red, green, and blue colour channels.
+
+The implementation uses 32 bins per channel, producing a **96-dimensional feature vector**.
+
+These histograms describe the distribution of colours in an image. They provide a relatively simple way to compare images based on their colour composition, but do not explicitly capture object identity or spatial structure.
+
+#### CLIP image embeddings
+
+The project also uses OpenCLIP with the `ViT-B-32` architecture and the `laion2b_s34b_b79k` pretrained weights.
+
+Each image is represented by a **512-dimensional embedding**.
+
+Unlike colour histograms, CLIP embeddings are learned visual representations that can capture more complex visual patterns. However, similarity in embedding space should not automatically be interpreted as proof that two images depict the same character.
+
+### 2. Similarity computation
+
+Cosine similarity is used to compare feature vectors.
+
+\[
+\operatorname{similarity}(A,B)=
+\frac{A\cdot B}{\|A\|\|B\|}
+\]
+
+Higher cosine similarity indicates that two feature vectors point in more similar directions.
+
+The resulting similarity scores are used to determine which images are placed next to one another in similarity-based arrangements and to retrieve images similar to a selected image.
+
+### 3. Image ordering
+
+The project supports four ordering strategies:
+
+| Ordering | Description |
+|---|---|
+| Original | Retains the dataset's discovered image order. |
+| Random | Shuffles the images before arranging them. |
+| RGB similarity | Orders images using RGB histogram similarity. |
+| CLIP similarity | Orders images using CLIP embedding similarity. |
+
+Similarity-based ordering uses a greedy nearest-neighbour approach: starting from an image, it repeatedly selects the most similar unused image.
+
+This is a heuristic ordering strategy rather than a globally optimal two-dimensional arrangement.
+
+### 4. Scanning patterns
+
+After the images have been ordered, a scanning pattern determines where each image is placed on the mosaic.
+
+| Pattern | Description |
+|---|---|
+| Raster | Moves from left to right, row by row. |
+| Zigzag | Alternates direction between consecutive rows. |
+| Spiral | Moves inward from the outer boundary. |
+| Hilbert | Uses a space-filling curve to determine placement order. |
+
+Separating image ordering from image placement makes it possible to examine how different scanning patterns affect the final visual arrangement without changing the underlying image ordering.
+
+---
+
+## Visual Results
+
+The following section presents the mosaics and interactive exploration results generated by the project.
+
+### Dataset arrangements
+
+#### Original arrangement
+
+![Original mosaic](outputs/original_mosaic.jpg)
+
+#### Random arrangement
+
+![Random mosaic](outputs/random_mosaic.jpg)
+
+#### RGB similarity arrangement
+
+![RGB similarity mosaic](outputs/similarity_mosaic.jpg)
+
+#### CLIP similarity arrangement
+
+![CLIP similarity mosaic](outputs/clip_mosaic.jpg)
+
+### Scanning patterns
+
+The same image collection can also be arranged using different scanning patterns.
+
+- Raster
+- Zigzag
+- Spiral
+- Hilbert
+
+<!-- Add screenshots of the four scanning-pattern outputs here. -->
+
+### Interactive image exploration
+
+The Gradio and Streamlit applications allow users to select images, inspect their details, and retrieve visually similar images using the available feature representations.
+
+<!-- Add screenshots of the Gradio and Streamlit applications here. -->
+
+### Observations
+
+<!-- Add your actual observations after comparing the generated mosaics and retrieval results. -->
+
+Some questions explored through the visualisations include:
+
+- Do colour-based and CLIP-based similarity produce noticeably different arrangements?
+- Which visual characteristics appear to influence image similarity?
+- How does changing the scanning pattern affect the overall appearance of the mosaic?
+- Do the images retrieved as similar match what a person would consider visually similar?
+
+---
+
+## Repository Structure
+
+```text
+Haikyuu_Project/
+├── tests/
+│   ├── test_clip.py
+│   ├── test_clip_mosaic.py
+│   ├── test_patterns.py
+│   ├── test_random.py
+│   ├── test_similarity.py
+│   ├── test_similarity_mosaic.py
+│   └── test_thumbnails.py
+├── cache/                    # Generated locally; not committed
+├── haikyuu_images/           # Dataset; not committed
+├── outputs/                  # Generated mosaics; not committed
+├── app_gradio.py
+├── app_streamlit.py
+├── build_clip_cache.py
+├── clip_similarity.py
+├── create_metadata.py
+├── download_haikyuu.py
+├── generate_thumbnails.py
+├── image_utils.py
+├── inspect_images.py
+├── mosaic.py
+├── run_mosaic.py
+├── similarity.py
+├── metadata.csv
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
+
+---
+
+## Setup
+
+### Requirements
+
+- Python 3.14
+- pip
+- A compatible PyTorch installation
+- Sufficient storage for the dataset and generated feature caches
+
+The project can run on a CPU. CLIP feature extraction may take longer without a GPU.
+
+### 1. Clone the repository
+
+```bash
+git clone <your-repository-url>
+cd Haikyuu_Project
+```
+
+### 2. Create and activate a virtual environment
+
+**Windows PowerShell**
+
+```powershell
+python -m venv haikyuu
+.\haikyuu\Scripts\Activate.ps1
+```
+
+### 3. Install dependencies
+
+```powershell
+python -m pip install -r requirements.txt
+```
+
+### 4. Obtain the dataset
+
+Download the dataset from the original [Hugging Face dataset page](https://huggingface.co/datasets/BangumiBase/haikyuu) and follow the expected folder structure used by the project.
+
+The dataset files are excluded from this repository because of their size and the need to follow the source dataset's usage conditions.
+
+---
+
+## Running the Project
+
+Run the following commands from the project root.
+
+### 1. Generate metadata
+
+```powershell
+python create_metadata.py
+```
+
+This creates `metadata.csv`, containing image IDs, file paths, and category identifiers.
+
+### 2. Generate thumbnails
+
+```powershell
+python generate_thumbnails.py
+```
+
+This generates and caches thumbnails for the dataset.
+
+### 3. Generate CLIP features
+
+```powershell
+python build_clip_cache.py
+```
+
+This extracts and caches CLIP image embeddings. The first run may take some time.
+
+### 4. Generate a mosaic using native Python
+
+The native implementation supports different image counts, ordering methods, and scanning patterns.
+
+```powershell
+python run_mosaic.py --count 500 --ordering clip --pattern raster
+```
+
+Other available options include:
+
+```text
+--count       Number of images to display
+--ordering    original / random / similarity / clip
+--pattern     raster / zigzag / spiral / hilbert
+--columns     Number of columns
+--size        Thumbnail size
+--output      Output image path
+```
+
+For example:
+
+```powershell
+python run_mosaic.py --count 500 --ordering random --pattern spiral
+```
+
+### 5. Run the Gradio application
+
+```powershell
+python app_gradio.py
+```
+
+### 6. Run the Streamlit application
+
+```powershell
+streamlit run app_streamlit.py
+```
+
+Both applications provide controls for generating mosaics and exploring images using similarity-based retrieval.
+
+---
+
+## Caching
+
+To avoid repeating expensive computations, the project stores generated thumbnails and feature representations locally.
+
+- Thumbnails are stored under `cache/thumbnails/`.
+- RGB histogram features are stored under `cache/features/`.
+- CLIP embeddings are stored under `cache/features/`.
+
+These generated files are excluded from the Git repository. They can be recreated by running the corresponding preparation and feature-extraction scripts.
+
+---
+
+## Limitations
+
+- Similarity depends on the chosen feature representation and may not always correspond to human-perceived similarity.
+- RGB histograms capture colour distributions but do not represent spatial structure or character identity.
+- CLIP embeddings capture richer visual patterns but do not guarantee that retrieved images depict the same character.
+- The greedy nearest-neighbour ordering is a heuristic and does not guarantee a globally optimal mosaic.
+- The dataset contains a large number of images, so feature extraction and similarity computations can require substantial time and storage.
+- The dataset's numeric category IDs are retained as identifiers rather than interpreted as character labels.
+
+---
+
+## AI Use and Disclosure
+
+ChatGPT (OpenAI) was used as a development assistant during this project.
+
+AI assistance supported:
+- Understanding image feature extraction, colour histograms, CLIP embeddings, cosine similarity, and image arrangement methods.
+- Exploring implementation approaches and project structure.
+- Assisting with Python code development, debugging, and error resolution.
+- Improving the Gradio and Streamlit interfaces.
+- Preparing project documentation and report content.
+
+AI-generated suggestions and code were reviewed and adapted during implementation. The project scripts were executed locally, and generated mosaics, feature dimensions, and application functionality were checked. Visual observations and conclusions are based on examination of the project's outputs rather than being accepted solely from AI-generated interpretations.
+
+The final implementation, observations, and conclusions are the responsibility of the project author.
+
+---
+
+## Project Demonstration
+
+**YouTube video:** <!-- Add your approximately 3-minute project demonstration link here. -->
+

@@ -1,0 +1,25 @@
+# Virtual environments
+.venv/
+venv/
+haikyuu/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Generated feature and thumbnail caches
+cache/
+
+# Dataset files
+haikyuu_images/
+haikyuu_dataset/
+
+# Generated outputs
+outputs/
+
+# IDE settings
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
