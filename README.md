@@ -136,18 +136,44 @@ The following section presents the mosaics and interactive exploration results g
 
 ### Scanning patterns
 
-The same image collection can also be arranged using different scanning patterns.
+The same set of images is arranged using four different scanning patterns.
 
-- Raster
-- Zigzag
-- Spiral
-- Hilbert
+#### Raster
+![Raster Mosaic](assets/mosaics/raster_mosaic.jpg)
+
+#### Zigzag
+![Zigzag Mosaic](assets/mosaics/zigzag_mosaic.jpg)
+
+#### Spiral
+![Spiral Mosaic](assets/mosaics/spiral_mosaic.jpg)
+
+#### Hilbert
+![Hilbert Mosaic](assets/mosaics/hilbert_mosaic.jpg)
 
 
-### Interactive image exploration
+### Interactive Image Exploration
 
-The Gradio and Streamlit applications allow users to select images, inspect their details, and retrieve visually similar images using the available feature representations.
+The project provides two interactive applications, built using Gradio and Streamlit, for exploring the dataset.
 
+#### Gradio Application
+
+**Mosaic Explorer**
+
+![Gradio Mosaic Explorer](assets/screenshots/gradio_mosaic.png)
+
+**Image Explorer**
+
+![Gradio Image Explorer](assets/screenshots/gradio_explorer.png)
+
+#### Streamlit Application
+
+**Mosaic Explorer**
+
+![Streamlit Mosaic Explorer](assets/screenshots/streamlit_mosaic.png)
+
+**Image Explorer**
+
+![Streamlit Image Explorer](assets/screenshots/streamlit_explorer.png)
 
 ### Observations
 
