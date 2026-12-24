@@ -12,8 +12,11 @@ The project investigates how different feature representations influence the way
 
 - **Name:** Kaavya Iyer
 - **University:** Krea University
-
 - **Project Type:** Individual Project
+
+## Project Demo
+
+[Watch the Haikyuu Visual Explorer Demonstration](https://youtu.be/kXfmQd6hZ6M)
 ---
 
 ## Project Highlights
