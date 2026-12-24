@@ -166,7 +166,7 @@ The project provides two interactive applications, built using Gradio and Stream
 
 **Image Explorer**
 
-![Gradio Image Explorer](assets/screenshots/gradio_explorer.png)
+![Gradio Image Explorer](assets/screenshots/gradio_image.png)
 
 #### Streamlit Application
 
@@ -176,7 +176,7 @@ The project provides two interactive applications, built using Gradio and Stream
 
 **Image Explorer**
 
-![Streamlit Image Explorer](assets/screenshots/streamlit_explorer.png)
+![Streamlit Image Explorer](assets/screenshots/streamlit_image.png)
 
 ### Observations
 
@@ -236,9 +236,9 @@ Haikyuu_Project/
 │   │   └── hilbert_mosaic.jpg
 │   ├── screenshots/
 │   │   ├── gradio_mosaic.png
-│   │   ├── gradio_explorer.png
+│   │   ├── gradio_image.png
 │   │   ├── streamlit_mosaic.png
-│   │   └── streamlit_explorer.png
+│   │   └── streamlit_image.png
 │   ├── category_distribution.png
 │   ├── clip_explained_variance.png
 │   ├── clip_pca.png
@@ -427,5 +427,6 @@ The final implementation, observations, and conclusions are the responsibility o
 ## Project Demonstration
 
 **YouTube video:** <!-- Add your approximately 3-minute project demonstration link here. -->
+
 
 
