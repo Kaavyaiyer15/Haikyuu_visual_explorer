@@ -142,16 +142,16 @@ The following section presents the mosaics and interactive exploration results g
 The same set of images is arranged using four different scanning patterns.
 
 #### Raster
-![Raster Mosaic](outputs/mosaics/raster_mosaic.jpg)
+![Raster Mosaic](outputs/raster_mosaic.jpg)
 
 #### Zigzag
-![Zigzag Mosaic](outputs/mosaics/zigzag_mosaic.jpg)
+![Zigzag Mosaic](outputs/zigzag_mosaic.jpg)
 
 #### Spiral
-![Spiral Mosaic](outputs/mosaics/spiral_mosaic.jpg)
+![Spiral Mosaic](outputs/spiral_mosaic.jpg)
 
 #### Hilbert
-![Hilbert Mosaic](outputs/mosaics/hilbert_mosaic.jpg)
+![Hilbert Mosaic](outputs/hilbert_mosaic.jpg)
 
 
 ### Interactive Image Exploration
@@ -427,4 +427,5 @@ The final implementation, observations, and conclusions are the responsibility o
 ## Project Demonstration
 
 **YouTube video:** <!-- Add your approximately 3-minute project demonstration link here. -->
+
 

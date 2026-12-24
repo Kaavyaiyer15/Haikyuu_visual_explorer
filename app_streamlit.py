@@ -33,28 +33,25 @@ items = load_items()
 st.write(f"**Total images in dataset:** {len(items)}")
 
 
-@st.cache_data
-def load_clip_features(paths):
+@st.cache_resource
+def load_clip_features():
     selected_items = [
         {
-            "path": path,
-            "filename": Path(path).name,
-            "category": ""
+            "path": str(Path(item["path"]).resolve()),
+            "filename": item["filename"],
+            "category": item["category"]
         }
-        for path in paths
+        for item in items
     ]
+
     return get_cached_clip_features(selected_items)
 
 
-search_items = items
-clip_features = load_clip_features(
-    tuple(str(Path(item["path"]).resolve()) for item in search_items)
-)
-
-
 # Navigation tabs
-mosaic_tab, explorer_tab = st.tabs(
-    ["Mosaic Explorer", "Image Explorer"]
+page = st.radio(
+    "Navigation",
+    ["Mosaic Explorer", "Image Explorer"],
+    horizontal=True
 )
 
 
@@ -62,7 +59,7 @@ mosaic_tab, explorer_tab = st.tabs(
 # MOSAIC EXPLORER
 # --------------------------------
 
-with mosaic_tab:
+if page == "Mosaic Explorer":
 
     st.header("Generate a Mosaic")
 
@@ -116,7 +113,9 @@ with mosaic_tab:
 # IMAGE EXPLORER
 # --------------------------------
 
-with explorer_tab:
+elif page == "Image Explorer":
+    search_items = items
+    clip_features = load_clip_features()
 
     st.header("Explore Individual Images")
 
@@ -133,13 +132,13 @@ with explorer_tab:
     selected_index = int(selected_label.split("|")[0].strip())
     selected_item = search_items[selected_index]
 
-    col1, col2 = st.columns(2)
+    col1, col2 = st.columns([1, 1])
 
     with col1:
         st.image(
             selected_item["path"],
             caption=selected_item["filename"],
-            use_container_width=True
+            width=350
         )
 
     with col2:
@@ -167,17 +166,15 @@ with explorer_tab:
             :number_of_results
         ]
 
-        columns = st.columns(5)
+        columns = st.columns(5, gap="small")
 
         for position, index in enumerate(nearest_indices):
 
             item = search_items[index]
 
-            with columns[position % 5]:
+            with columns[position]:
 
-                st.image(item["path"])
+                st.image(item["path"], width=140)
 
-                st.caption(
-                    f"Category: {item['category']}\n\n"
-                    f"Similarity: {similarities[index]:.3f}"
-                )
+                st.caption(f"Category: {item['category']}")
+                st.caption(f"Similarity: {similarities[index]:.3f}")
