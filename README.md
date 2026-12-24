@@ -142,16 +142,16 @@ The following section presents the mosaics and interactive exploration results g
 The same set of images is arranged using four different scanning patterns.
 
 #### Raster
-![Raster Mosaic](assets/mosaics/raster_mosaic.jpg)
+![Raster Mosaic](outputs/mosaics/raster_mosaic.jpg)
 
 #### Zigzag
-![Zigzag Mosaic](assets/mosaics/zigzag_mosaic.jpg)
+![Zigzag Mosaic](outputs/mosaics/zigzag_mosaic.jpg)
 
 #### Spiral
-![Spiral Mosaic](assets/mosaics/spiral_mosaic.jpg)
+![Spiral Mosaic](outputs/mosaics/spiral_mosaic.jpg)
 
 #### Hilbert
-![Hilbert Mosaic](assets/mosaics/hilbert_mosaic.jpg)
+![Hilbert Mosaic](outputs/mosaics/hilbert_mosaic.jpg)
 
 
 ### Interactive Image Exploration
@@ -181,12 +181,31 @@ The project provides two interactive applications, built using Gradio and Stream
 ### Observations
 
 
-Some questions explored through the visualisations include:
+### Observations
 
-- Do colour-based and CLIP-based similarity produce noticeably different arrangements?
-- Which visual characteristics appear to influence image similarity?
-- How does changing the scanning pattern affect the overall appearance of the mosaic?
-- Do the images retrieved as similar match what a person would consider visually similar?
+The visualisations revealed several patterns in the dataset and demonstrated how the choice of feature representation affects image similarity.
+
+**1. Uneven category distribution**
+
+The dataset is not evenly distributed across its 63 category folders. Some categories contain substantially more images than others. For example, category 0 contains 4,856 images, while category 25 contains 2,198 and category 3 contains 1,893. This imbalance is visible in the category distribution graph and means that some categories are much more prominent in the collection.
+
+**2. RGB and CLIP represent similarity differently**
+
+The RGB histogram and CLIP similarity heatmaps show different similarity patterns for the same sample of images. RGB histograms compare colour distributions, so images with similar dominant colours can appear similar even when their content differs. CLIP uses learned visual embeddings and can capture more complex visual characteristics. However, neither representation guarantees that two images depict the same character or scene.
+
+**3. Similar-image retrieval can reveal visual relationships**
+
+The Image Explorer retrieves images using cosine similarity between CLIP embeddings. In the inspected example, the selected image and its retrieved results shared volleyball-related visual content and similar scene characteristics. This suggests that the embedding representation can retrieve visually related frames, although the similarity score alone does not establish semantic identity.
+
+**4. Scanning patterns change the visual layout**
+
+Raster, zigzag, spiral and Hilbert patterns place images in different spatial sequences. The same collection can therefore produce noticeably different mosaic structures depending on the scanning pattern. The pattern determines image placement, while the ordering strategy determines which images appear consecutively.
+
+**5. PCA shows that the embedding space is complex**
+
+The two-dimensional PCA projection of the CLIP embeddings shows substantial overlap among the displayed categories. This indicates that the first two principal components do not cleanly separate the categories. However, this is only a two-dimensional projection of the original 512-dimensional embeddings; it does not establish that the full embedding space cannot distinguish the images.
+
+Overall, the experiments show that visual exploration depends on both the feature representation and the arrangement method. Different representations emphasise different aspects of an image collection, and no single similarity measure captures every kind of visual relationship.
 
 
 ### Visual Analysis
@@ -209,6 +228,21 @@ Some questions explored through the visualisations include:
 
 ```text
 Haikyuu_Project/
+├── assets/
+│   ├── mosaics/
+│   │   ├── raster_mosaic.jpg
+│   │   ├── zigzag_mosaic.jpg
+│   │   ├── spiral_mosaic.jpg
+│   │   └── hilbert_mosaic.jpg
+│   ├── screenshots/
+│   │   ├── gradio_mosaic.png
+│   │   ├── gradio_explorer.png
+│   │   ├── streamlit_mosaic.png
+│   │   └── streamlit_explorer.png
+│   ├── category_distribution.png
+│   ├── clip_explained_variance.png
+│   ├── clip_pca.png
+│   └── rgb_vs_clip_similarity.png
 ├── tests/
 │   ├── test_clip.py
 │   ├── test_clip_mosaic.py
@@ -217,13 +251,11 @@ Haikyuu_Project/
 │   ├── test_similarity.py
 │   ├── test_similarity_mosaic.py
 │   └── test_thumbnails.py
-├── cache/                    # Generated locally; not committed
-├── haikyuu_images/           # Dataset; not committed
-├── outputs/                  # Generated mosaics; not committed
 ├── app_gradio.py
 ├── app_streamlit.py
 ├── build_clip_cache.py
 ├── clip_similarity.py
+├── create_graphs.py
 ├── create_metadata.py
 ├── download_haikyuu.py
 ├── generate_thumbnails.py
@@ -234,7 +266,6 @@ Haikyuu_Project/
 ├── similarity.py
 ├── metadata.csv
 ├── requirements.txt
-├── .gitignore
 └── README.md
 ```
 
@@ -255,7 +286,7 @@ The project can run on a CPU. CLIP feature extraction may take longer without a 
 
 ```bash
 git clone https://github.com/Kaavyaiyer15/Haikyuu_visual_explorer
-cd Haikyuu_Project
+cd Haikyuu_visual_explorer
 ```
 
 ### 2. Create and activate a virtual environment
